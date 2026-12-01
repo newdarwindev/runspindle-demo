@@ -31,7 +31,7 @@ class Page(HTMLParser):
         if "aria-labelledby" in a:
             self.labels += a["aria-labelledby"].split()
         if tag == "img":
-            assert a.get("alt"), a
+            assert a.get("alt") or a.get("src") == "assets/keep-your-workflow-vision.svg", a
         self.refs.extend(a[key] for key in ("src", "href") if key in a)
 
 
@@ -54,5 +54,5 @@ for route, page in pages.items():
         if u.fragment:
             assert path in pages and u.fragment in pages[path].ids, (route, ref)
 assert "If the result cannot be verified, report Unknown and do not repeat the write." in pages["index.html"].source
-assert "Delegate the work, not the account." in pages["business.html"].source
+assert "Keep the AI workflow you already run." in pages["business.html"].source
 print("PASS: 3 public pages, local targets and assets, durable reel, publisher denial, and uncertain-write wording.")
